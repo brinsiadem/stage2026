@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { color: #172033; font-family: DejaVu Sans, sans-serif; font-size: 12px; }
+        h1 { color: #0f766e; font-size: 28px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 24px; }
+        .grid { display: table; width: 100%; border-spacing: 8px; }
+        .card { border: 1px solid #d8dee8; border-radius: 8px; display: table-cell; padding: 12px; width: 33%; }
+        .card strong { display: block; font-size: 20px; margin-top: 6px; }
+        table { border-collapse: collapse; margin-top: 10px; width: 100%; }
+        th, td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+        th { background: #e7f5f2; }
+        .right { text-align: right; }
+    </style>
+</head>
+<body>
+    <h1>SmartFinance</h1>
+    <p>Rapport mensuel de {{ user.fullName }} · {{ period.label }}</p>
+    <div class="grid">
+        <div class="card">Revenus<strong>{{ income|number_format(2, '.', ' ') }} {{ user.preferredCurrency }}</strong></div>
+        <div class="card">Depenses<strong>{{ expense|number_format(2, '.', ' ') }} {{ user.preferredCurrency }}</strong></div>
+        <div class="card">Epargne<strong>{{ savings|number_format(2, '.', ' ') }} {{ user.preferredCurrency }}</strong></div>
+    </div>
+    <h2>Depenses par categorie</h2>
+    <table>
+        <thead><tr><th>Categorie</th><th class="right">Total</th></tr></thead>
+        <tbody>
+            {% for row in categoryTotals %}
+                <tr><td>{{ row.category }}</td><td class="right">{{ row.total|number_format(2, '.', ' ') }} {{ user.preferredCurrency }}</td></tr>
+            {% else %}
+                <tr><td colspan="2">Aucune depense.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h2>Budgets</h2>
+    <table>
+        <thead><tr><th>Categorie</th><th class="right">Consomme</th><th class="right">Limite</th><th>Statut</th></tr></thead>
+        <tbody>
+            {% for budget in budgetHealth %}
+                <tr>
+                    <td>{{ budget.category }}</td>
+                    <td class="right">{{ budget.spent|number_format(2, '.', ' ') }}</td>
+                    <td class="right">{{ budget.limit|number_format(2, '.', ' ') }}</td>
+                    <td>{{ budget.status }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">Aucun budget defini.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

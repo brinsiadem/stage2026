@@ -1,0 +1,160 @@
+\chapter{Analyse et spécification des besoins}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Ce chapitre présente les acteurs du système, les besoins fonctionnels et non fonctionnels, la gestion du projet avec Scrum, le backlog produit, l'organisation des sprints, le diagramme de classes général et l'architecture technique de la solution.
+
+\section{Identification des acteurs et analyse des besoins}
+
+\subsection{Identification des acteurs}
+Les principaux acteurs de SmartFinance sont :
+\begin{itemize}
+    \item \textbf{Utilisateur :} personne qui utilise l'application pour gérer ses finances personnelles.
+    \item \textbf{Administrateur :} responsable de la supervision de l'application et de certains comptes.
+    \item \textbf{Service externe :} API ou service utilisé pour l'authentification Google, la conversion de devises ou les notifications.
+\end{itemize}
+
+\subsection{Établissement des besoins}
+Les besoins fonctionnels sont :
+\begin{itemize}
+    \item créer un compte et se connecter ;
+    \item se connecter avec Google OAuth ;
+    \item ajouter, modifier et supprimer les revenus ;
+    \item ajouter, modifier et supprimer les dépenses ;
+    \item consulter un historique paginé ;
+    \item filtrer les transactions par date, catégorie et montant ;
+    \item gérer les budgets mensuels ;
+    \item recevoir des alertes à 80\% et 100\% du budget ;
+    \item gérer les objectifs financiers ;
+    \item créer des transactions récurrentes ;
+    \item importer des transactions depuis un fichier CSV ;
+    \item exporter les données en CSV et PDF ;
+    \item consulter les statistiques annuelles.
+\end{itemize}
+
+Les besoins non fonctionnels sont :
+\begin{itemize}
+    \item sécurité des données ;
+    \item simplicité d'utilisation ;
+    \item performance et pagination ;
+    \item maintenabilité du code ;
+    \item évolutivité ;
+    \item séparation claire des responsabilités.
+\end{itemize}
+
+\section{Gestion du projet}
+
+\subsection{Gestion du projet avec la méthode Scrum}
+Le projet a été organisé en quatre sprints. Chaque sprint regroupe un ensemble de fonctionnalités cohérentes, depuis la mise en place de la base du projet jusqu'à l'intégration des fonctionnalités avancées.
+
+\subsection{Diagramme global de cas d'utilisation}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm and 2.5cm,
+actor/.style={draw,ellipse,minimum width=2.8cm,minimum height=0.8cm},
+usecase/.style={draw,rounded rectangle,minimum width=5.5cm,minimum height=0.75cm},
+line/.style={-Latex}]
+\node[actor] (u) {Utilisateur};
+\node[usecase,right=of u,yshift=2.5cm] (auth) {S'authentifier};
+\node[usecase,right=of u,yshift=1.5cm] (tr) {Gérer revenus et dépenses};
+\node[usecase,right=of u,yshift=0.5cm] (dash) {Consulter le dashboard};
+\node[usecase,right=of u,yshift=-0.5cm] (bud) {Gérer budgets et objectifs};
+\node[usecase,right=of u,yshift=-1.5cm] (rec) {Gérer transactions récurrentes};
+\node[usecase,right=of u,yshift=-2.5cm] (imp) {Importer et exporter les données};
+\draw[line] (u) -- (auth);
+\draw[line] (u) -- (tr);
+\draw[line] (u) -- (dash);
+\draw[line] (u) -- (bud);
+\draw[line] (u) -- (rec);
+\draw[line] (u) -- (imp);
+\end{tikzpicture}
+\caption{Diagramme global de cas d'utilisation}
+\end{figure}
+
+\subsection{Backlog produit}
+\begin{longtable}{p{1.3cm}p{8.5cm}p{2cm}p{2cm}}
+\toprule
+\textbf{ID} & \textbf{User story} & \textbf{Priorité} & \textbf{Sprint} \\
+\midrule
+US01 & En tant qu'utilisateur, je veux créer un compte et me connecter. & Haute & 1 \\
+US02 & En tant qu'utilisateur, je veux gérer mon profil et ma devise. & Moyenne & 1 \\
+US03 & En tant qu'utilisateur, je veux ajouter mes revenus et dépenses. & Haute & 2 \\
+US04 & En tant qu'utilisateur, je veux consulter et filtrer l'historique. & Haute & 2 \\
+US05 & En tant qu'utilisateur, je veux consulter un dashboard financier. & Haute & 2 \\
+US06 & En tant qu'utilisateur, je veux gérer mes budgets mensuels. & Haute & 3 \\
+US07 & En tant qu'utilisateur, je veux recevoir des alertes budgétaires. & Haute & 3 \\
+US08 & En tant qu'utilisateur, je veux suivre mes objectifs financiers. & Moyenne & 3 \\
+US09 & En tant qu'utilisateur, je veux gérer les transactions récurrentes. & Moyenne & 4 \\
+US10 & En tant qu'utilisateur, je veux importer/exporter mes données. & Haute & 4 \\
+US11 & En tant qu'utilisateur, je veux consulter des statistiques annuelles. & Moyenne & 4 \\
+\bottomrule
+\caption{Backlog produit de SmartFinance}
+\end{longtable}
+
+\section{Organisation des sprints}
+\begin{longtable}{p{2cm}p{5cm}p{7cm}}
+\toprule
+\textbf{Sprint} & \textbf{Nom} & \textbf{Objectif principal} \\
+\midrule
+Sprint 1 & Initialisation et authentification & Préparer l'environnement Symfony et sécuriser l'accès. \\
+Sprint 2 & Gestion des transactions et dashboard & Gérer revenus/dépenses et afficher les indicateurs. \\
+Sprint 3 & Budgets, objectifs et notifications & Suivre les budgets, objectifs et alertes. \\
+Sprint 4 & Import/export et automatisation & Ajouter CSV, PDF, récurrence et statistiques. \\
+\bottomrule
+\caption{Organisation des sprints}
+\end{longtable}
+
+\section{Diagramme de classes général}
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+class/.style={
+    draw,
+    rectangle,
+    rounded corners=2pt,
+    minimum width=3.8cm,
+    minimum height=0.9cm,
+    align=center
+},
+relation/.style={-Latex,thick}
+]
+\node[class] (user) at (0,0) {User};
+\node[class] (income) at (-6,-2) {Income};
+\node[class] (expense) at (-2,-2) {Expense};
+\node[class] (budget) at (2,-2) {Budget};
+\node[class] (goal) at (6,-2) {Goal};
+\node[class] (rec) at (-3,-4) {Recurring\\Transaction};
+\node[class] (notif) at (3,-4) {Notification};
+\draw[relation] (user) -- (income);
+\draw[relation] (user) -- (expense);
+\draw[relation] (user) -- (budget);
+\draw[relation] (user) -- (goal);
+\draw[relation] (user) -- (rec);
+\draw[relation] (user) -- (notif);
+\end{tikzpicture}
+}
+\caption{Diagramme de classes général simplifié}
+\end{figure}
+
+\section{Architecture technique de la solution proposée}
+
+\subsection{Types d'architectures}
+Plusieurs architectures peuvent être utilisées pour une application web : architecture monolithique, architecture en couches, architecture MVC ou architecture microservices. Pour SmartFinance, une architecture MVC monolithique est suffisante et adaptée au périmètre du projet.
+
+\subsection{Architecture adaptée}
+L'architecture retenue est celle proposée par Symfony :
+\begin{itemize}
+    \item les contrôleurs reçoivent les requêtes ;
+    \item les services contiennent la logique métier ;
+    \item les entités représentent les données ;
+    \item les repositories assurent l'accès à la base ;
+    \item les templates Twig affichent les interfaces.
+\end{itemize}
+
+\subsection{Langage de modélisation utilisé}
+Le langage UML a été utilisé pour représenter les cas d'utilisation et les classes principales du système.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Ce chapitre a permis de préciser les besoins du projet, les acteurs, le backlog produit, l'organisation Scrum et l'architecture technique. Les chapitres suivants détaillent la réalisation par sprint.

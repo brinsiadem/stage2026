@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fonctionnalites | SmartFinance{% endblock %}
+
+{% block body %}
+<main>
+    <section class="page-hero page-hero--services">
+        <div class="container">
+            <p class="eyebrow mb-2">Fonctionnalites</p>
+            <h1>Des outils concus pour prendre de meilleures decisions</h1>
+            <p>Budget, depenses, revenus et objectifs: chaque espace aide a comprendre votre situation et a agir vite.</p>
+        </div>
+    </section>
+
+    <section class="container app-section">
+        <div class="row g-4">
+            {% set services = [
+                {route: 'app_finance_dashboard', icon: 'bi-grid-1x2', title: 'Dashboard financier', image: 'tech.jpg', copy: 'Visualiser revenus, depenses, solde disponible et alertes en un seul espace.'},
+                {route: 'app_income_new', icon: 'bi-arrow-down-circle', title: 'Revenus', image: 'tech.jpg', copy: 'Ajouter vos entrees d argent pour fiabiliser les indicateurs mensuels.'},
+                {route: 'app_expense_new', icon: 'bi-arrow-up-circle', title: 'Depenses', image: 'tech.jpg', copy: 'Classer les sorties par categorie et detecter les postes a surveiller.'},
+                {route: 'app_goal_new', icon: 'bi-bullseye', title: 'Objectifs', image: 'tech.jpg', copy: 'Creer des objectifs d epargne avec progression et echeance.'}
+            ] %}
+            {% for service in services %}
+                <div class="col-md-6 col-xl-4">
+                    <a class="service-card" href="{{ path(app.user ? service.route : 'app_login') }}">
+                        <img src="{{ asset('img/' ~ service.image) }}" alt="{{ service.title }}" loading="lazy">
+                        <span class="service-card__icon"><i class="bi {{ service.icon }}"></i></span>
+                        <div>
+                            <h2>{{ service.title }}</h2>
+                            <p>{{ service.copy }}</p>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

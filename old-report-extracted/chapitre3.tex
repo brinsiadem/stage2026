@@ -1,0 +1,325 @@
+\section{Introduction}
+Dans ce chapitre, nous allons présenter la méthodologie adoptée pour la réalisation du projet, ainsi que le choix des algorithmes de hachages utilisés. Puis nous allons passer à la conception et le développement de l'application. En suite nous allons décrire un petit scénario d'utilisation accompagné avec les résultats observés. Et enfin on termine avec la validation des hypothèses énoncées dans le chapitre précédent.  
+
+\section{Méthodologie}
+\subsection{Analyse des besoins}
+Lors de l’analyse des besoins, il est essentiel de commencer par identifier les types de données à protéger, qu’il s’agisse de fichiers, de textes ou de données critiques. Cette classification permet d’adapter le niveau de sécurité requis. Ensuite, le choix des algorithmes de hachage doit être fait en fonction des objectifs visés : les algorithmes sécurisés comme SHA-256 ou SHA-512 sont recommandés pour garantir l’intégrité et la confidentialité, tandis que des algorithmes plus anciens comme MD5 ou SHA-1 peuvent être envisagés uniquement pour des raisons de compatibilité, bien qu’ils soient vulnérables aux attaques. Enfin, les exigences de performance doivent être évaluées selon le contexte : temps de calcul toléré, taille des fichiers à traiter et capacités des ressources disponibles (processeur, mémoire), afin de garantir un bon compromis entre sécurité et efficacité.\\
+\subsection{Conception et développement}
+Lors de la phase de conception et de développement, il est recommandé d’adopter une approche modulaire en décomposant l’application en modules indépendants tels que l’authentification, le calcul de hachage, la gestion de la base de données et l’interface utilisateur. Cette structure permet une meilleure maintenabilité et facilite les tests. L'utilisation de patrons de conception (design patterns), comme le Singleton pour gérer la connexion à la base de données, assure une gestion centralisée et efficace des ressources. Le développement doit se faire de manière itérative, en implémentant les fonctionnalités par sprints, par exemple en commençant par l’authentification, puis le calcul de hachage, suivi de la vérification d’intégrité. Chaque module doit être accompagné de tests unitaires pour garantir la fiabilité du système, notamment en vérifiant la validité des empreintes générées et la robustesse face aux erreurs. Une base de données PostgreSQL est utilisée pour stocker les métadonnées des fichiers (nom, chemin, empreinte, date...), et une interface graphique permet à l’utilisateur de sélectionner des fichiers, de visualiser les hachages et de lancer la vérification d’intégrité. Sur le plan sécuritaire, un mécanisme d’authentification est intégré, ainsi qu’un système de chiffrement des empreintes si nécessaire. L’application s’appuie sur la bibliothèque "hashlib" en Python pour le calcul des hachages, et sur psycopg2 pour l’interfaçage avec PostgreSQL. Enfin, des fonctions dédiées permettent de comparer les hachages calculés avec ceux stockés en base, afin de détecter toute modification non autorisée.\\
+\\
+\subsection{Tests et validation}
+L’étape de tests et de validation est centrale pour garantir le bon fonctionnement, la fiabilité et la sécurité de l’application. Elle commence par une évaluation des performances, consistant à mesurer les temps de calcul des différents algorithmes de hachage (SHA-256, SHA-512, etc.) en fonction de la taille des fichiers traités, afin d'assurer un bon compromis entre rapidité et sécurité. Ensuite, la robustesse du système doit être vérifiée face à des tentatives d’attaques, notamment en simulant des modifications de fichiers pour s’assurer que toute altération est correctement détectée par le mécanisme de vérification. Enfin, l’application doit permettre de valider l'intégrité des données en comparant systématiquement les empreintes générées à celles stockées en base de données. Toute différence signalera une potentielle compromission, garantissant ainsi que les données n'ont pas été modifiées ou corrompues.\\
+\subsection{Déploiement et maintenance}
+L’étape de déploiement et de maintenance vise à assurer une mise en service stable et une continuité fonctionnelle de l’application. Le déploiement doit être effectué sur les systèmes cibles, en veillant à la compatibilité des dépendances et des bibliothèques utilisées. Une fois en production, il est essentiel de mettre en place un mécanisme de mise à jour permettant d’intégrer facilement de nouveaux algorithmes de hachage, des améliorations de performance ou des correctifs de sécurité, tout en minimisant les interruptions de service. En parallèle, un système de surveillance des journaux (logs) doit être activé afin de détecter rapidement toute anomalie, tentative d’accès non autorisé ou comportement suspect. Cette phase garantit que l’application reste sécurisée, performante et adaptable aux évolutions futures.
+
+
+\section{Choix des algorithmes}
+\subsection{ MD5 (Message Digest 5)}
+
+MD5 est un algorithme de hachage cryptographique développé par Ronald Rivest en 1991. Il produit un condensé (empreinte) de 128 bits (soit 32 caractères hexadécimaux) à partir d’une donnée d’entrée de taille arbitraire. Longtemps utilisé pour garantir l’intégrité des données, il est aujourd’hui considéré comme obsolète en raison de vulnérabilités majeures, notamment la possibilité de collisions (deux entrées différentes produisant la même empreinte) (Pierrot, 2004) [2].
+
+
+\subsection{ SHA-1 (Secure Hash Algorithm 1)}
+
+SHA-1 est un algorithme de hachage développé par la NSA et publié en 1995. Il produit une empreinte de 160 bits (40 caractères hexadécimaux). Bien qu’il ait été largement utilisé dans le passé, il est désormais déprécié à cause de failles cryptographiques identifiées, notamment des attaques par collision rendues publiques par Google en 2017 (Pierrot, 2004) [2].
+
+
+\subsection{ SHA-256 (Secure Hash Algorithm 256 bits)}
+
+SHA-256 fait partie de la famille SHA-2, conçue pour remplacer SHA-1. Il génère une empreinte de 256 bits (64 caractères hexadécimaux). SHA-256 est aujourd’hui largement utilisé dans la sécurité informatique moderne, notamment dans les certificats numériques, les signatures électroniques et les cryptomonnaies (comme Bitcoin). Il est considéré comme très sécurisé à ce jour (Pierrot, 2004) [2].
+
+
+\subsection{ SHA-512 (Secure Hash Algorithm 512 bits)}
+
+SHA-512 est également un membre de la famille SHA-2, mais il produit une empreinte de 512 bits (128 caractères hexadécimaux). Il offre un niveau de sécurité encore plus élevé que SHA-256, au prix d’un temps de calcul plus long et d’une empreinte mémoire plus importante. Il est utilisé lorsque des exigences de sécurité renforcées ou des architectures 64 bits sont en jeu (Pierrot, 2004) [2].
+
+\subsection{Comparaison des algorithmes}
+\vspace{5pt}
+\textbullet Les algorithmes de hachage \textbf{MD5} et \textbf{SHA1}, autrefois largement utilisés, sont aujourd’hui considérés comme inadaptés pour des applications sécurisées. Ils sont vulnérables aux attaques par collision, ce qui signifie qu’un attaquant pourrait créer deux fichiers différents avec la même empreinte de hachage. De ce fait, leur utilisation doit être strictement limitée à des tâches non critiques, comme la vérification de l’intégrité des fichiers dans des contextes sans enjeux de sécurité.\\
+
+\textbullet Les algorithmes de hachage \textbf{SHA256} et \textbf{SHA512} font partie des algorithmes de hachage les plus robustes actuellement disponibles. Ils sont conçus pour résister aux attaques cryptographiques modernes et sont fortement recommandés pour les applications où la sécurité est primordiale. SHA256 est souvent privilégié pour son équilibre entre performance et fiabilité, tandis que SHA512 offre un niveau de sécurité plus élevé, bien qu’un peu plus gourmand en ressources.\\
+\\
+
+
+
+
+
+\section{Conception de l'application}
+L'application à développer vise à assurer la gestion et la vérification de l'intégrité des fichiers de manière sécurisée et intuitive. Elle devra permettre à l'utilisateur de sélectionner un fichier et d'en calculer l'empreinte numérique à l'aide de l'un des algorithmes MD5, SHA1, SHA256 ou SHA512, avec affichage immédiat des résultats pour vérification ou enregistrement. Ces empreintes peuvent être sauvegardées dans une base de données afin d'assurer un suivi historique et de permettre une comparaison ultérieure pour détecter toute modification non autorisée. En cas d'altération détectée, une alerte sonore et visuelle est déclenchée pour avertir l'utilisateur. L'application devra intègrer également un système de gestion des utilisateurs avec une authentification sécurisée basée sur le hachage des mots de passe, une inscription avec validation des données, ainsi qu'une traçabilité complète des actions effectuées. L'interface graphique, conçue avec Tkinter, devra proposer une navigation fluide entre les différentes fonctionnalités, tout en offrant un retour clair sur les actions de l'utilisateur grâce à des messages de confirmation, d'erreur ou d'alerte.
+
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.38]{uml1.PNG}\\
+    \caption{Diagramme des cas d'utilisation. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.38]{221122.PNG}\\
+    \caption{Diagramme de séquence. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+
+
+
+\section{Développement de l'application}
+Pour concevoir et réaliser une application desktop permettant le calcul des empreintes de données et la gestion de l'intégrité des fichiers critiques, nous avons opté pour une architecture modulaire utilisant Python pour l'interface utilisateur et la logique métier, et PostgreSQL pour le stockage et la gestion des données. Cette approche garantit une séparation claire des responsabilités, une maintenabilité accrue et une évolutivité pour les futures fonctionnalités. L'application est divisée en six fichiers Python, chacun ayant un rôle spécifique, et s'appuie sur une base de données PostgreSQL pour stocker les utilisateurs et les empreintes.
+\subsection{Environnement logiciel}
+
+\textbullet\textbf{Visual Studio Code }est un éditeur de code source léger et gratuit développé par Microsoft. Il prend en charge de nombreux langages de programmation grâce à ses extensions, et offre des fonctionnalités comme la coloration syntaxique, l’autocomplétion, le débogage intégré et le contrôle de version Git. Disponible sur Windows, macOS et Linux, il est très apprécié pour sa rapidité, sa simplicité et sa grande flexibilité.\\
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.1]{Visual-Studio-Code-logo.PNG}\\
+    \caption{Visual Studio Code Logo }
+    \label{1}
+\end{figure}
+
+\textbullet \textbf{PostgreSQL} est un système de gestion de base de données relationnelle (SGBDR) open source, reconnu pour sa robustesse, sa conformité aux standards SQL et ses nombreuses fonctionnalités avancées. Dans le contexte de cette application, PostgreSQL joue un rôle central en assurant le stockage sécurisé et structuré des métadonnées associées aux fichiers. Ces métadonnées incluent le nom du fichier, son chemin d’accès, l’empreinte de hachage calculée, ainsi que la date de ce calcul. Cette base de données permet ainsi de garder une trace fiable de l’état des fichiers analysés et de détecter toute modification ou altération éventuelle.\\
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.05]{image-118.PNG}\\
+    \caption{PostgreSQL Logo }
+    \label{1}
+\end{figure}
+
+\textbullet\textbf{pgAdmin } est un outil d'administration open-source pour la gestion de bases de données PostgreSQL. Il offre une interface graphique intuitive permettant aux utilisateurs de créer, gérer et interroger des bases de données, ainsi que de configurer des serveurs, utilisateurs et privilèges. Compatible avec plusieurs plateformes, pgAdmin simplifie les tâches complexes comme l'exécution de requêtes SQL, la surveillance des performances et la gestion des sauvegardes, tout en garantissant une utilisation sécurisée et efficace pour les administrateurs et développeurs.
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.4]{cursoPgAdmin4_facebook.PNG}\\
+    \caption{pgAdmin Logo }
+    \label{1}
+\end{figure}
+
+\subsection{Technologies utilisées}
+\vspace{5pt}
+\textbullet \textbf{Python} est un language de programmation interprété, polyvalent et facile à apprendre, largement utilisé dans plusieurs domaines tels que le développement d’applications, l’automatisation, la science des données et bien plus encore. Dans le cadre de cette application, Python a été utilisé comme technologie principale pour le développement. Il permet d'intégrer plusieurs fonctionnalités essentielles : le calcul des empreintes de hachage des fichiers, la gestion de l’interface graphique, ainsi que la communication avec la base de données. Cette combinaison permet de proposer une application complète, interactive et efficace pour le suivi de l’intégrité des fichiers.\\
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.05]{Python-Logo.PNG}\\
+    \caption{Python Logo }
+    \label{1}
+\end{figure}
+
+\textbullet\textbf{SQL (Structured Query Language) }est un langage informatique standard utilisé pour interagir avec les bases de données relationnelles. Il permet de créer, lire, modifier et supprimer des données ainsi que de gérer la structure des bases de données. Grâce à SQL, on peut écrire des requêtes pour extraire des informations précises, insérer de nouvelles données, mettre à jour ou supprimer des enregistrements, et contrôler les droits d’accès aux données. C’est un outil essentiel pour manipuler et organiser efficacement les données dans de nombreux systèmes de gestion de bases de données comme MySQL, PostgreSQL ou SQL Server.\\
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.3]{OIP.jpeg}\\
+    \caption{SQL Logo }
+    \label{1}
+\end{figure}
+\subsection{Biliothèques}
+\textbullet \textbf{hashlib} est une bibliothèque standard de Python qui permet de générer des empreintes de hachage sécurisées à l’aide d’algorithmes comme SHA-256, SHA-1 ou encore MD5. Dans le cadre de cette application, hashlib est utilisée pour calculer l’empreinte numérique (ou "hash") de chaque fichier analysé. Cette empreinte permet de détecter toute modification du fichier en comparant les valeurs de hachage dans le temps, garantissant ainsi l’intégrité des données.\\ 
+
+\textbullet \textbf{psycopg2} est une bibliothèque Python permettant de se connecter et d’interagir avec des bases de données PostgreSQL. Elle offre une interface performante et conforme au standard DB-API pour exécuter des requêtes SQL depuis un programme Python. Dans cette application, psycopg2 est utilisée pour insérer, consulter et mettre à jour les métadonnées des fichiers dans la base PostgreSQL, assurant une gestion fiable et centralisée des données.\\
+
+\textbullet \textbf{tkinter} est la bibliothèque graphique standard de Python, utilisée pour créer des interfaces graphiques (GUI) simples et interactives. Elle permet de concevoir des fenêtres, boutons, champs de texte et autres composants visuels. Dans ce projet, tkinter est utilisée pour développer une interface conviviale permettant à l’utilisateur de parcourir ses fichiers, lancer le calcul des empreintes de hachage, et interagir facilement avec les différentes fonctionnalités de l’application.\\
+
+\textbullet \textbf{winsound} est un module standard de Python utilisé pour jouer des sons sur les systèmes d'exploitation Windows. Il permet de générer des alertes sonores ou de jouer des fichiers audio, ce qui est utile pour les notifications, alarmes ou retours sonores dans les programmes.\\
+\\
+\subsection{PostgreSQL}
+
+\textbullet\textbf{Créer la base de données "file\_hashes"}
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{Capture d’écran 2025-05-18 213537.PNG}\\
+    \caption{Création de la base de données. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+\textbullet\textbf{Créer la table "users" :}
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{users.PNG}\\
+    \caption{Création de la table users dans la base de données. "Auteur, 2025"}
+    \label{1}
+\end{figure}
+La Table "users":\\
+\textbf{-id :} Clé primaire auto-incrémentée.\\
+\textbf{-username :} Nom d'utilisateur unique (max 50 caractères).\\
+\textbf{-password\_hash :} Mot de passe haché (max 255 caractères).\\
+\textbf{-created\_at :} Date de création du compte.\\
+\textbf{-last\_login :} Date de la dernière connexion.\\
+
+\textbullet\textbf{Créer la table "hashes" :}\\
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{tables.PNG}\\
+    \caption{Création de la table hashes dans la base de données. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+La Table "hashes":\\
+\textbf{-id :} Clé primaire auto-incrémentée.\\
+\textbf{-file\_path :} Chemin du fichier (type TEXT pour les chemins longs).\\
+\textbf{-hash\_algorithm :} Algorithme utilisé (ex. md5, sha256).\\
+\textbf{-hash\_value :} Valeur de l'empreinte.\\
+\textbf{-creator :} Id de l'utilisateur ayant créé l'entrée (référence à users.id).\\
+\textbf{-created\_at :} Date de création de l'entrée.\\
+\textbf{-editor :} Id de l'utilisateur ayant modifié l'entrée (référence à users.id).\\
+\textbf{-nmbr\_rep :} Compteur de révisions, avec une contrainte pour garantir qu'il est supérieur ou égal à  1.\\
+\textbf{-last\_modification :} Date de la dernière modification.\\
+\textbf{-unique\_file\_algorithm :} Contrainte d'unicité pour éviter les doublons sur (file\_path, hash\_algorithm).\\
+
+\subsection{Python}
+\textbullet\textbf{database.py }:
+
+Ce fichier implémente une classe "Database" suivant le patron Singleton pour gérer la connexion à PostgreSQL. Il configure la connexion à la base de données "file\_hashes" et crée deux tables : "users" (pour les informations d'authentification) et "hashes" (pour stocker les empreintes avec leurs métadonnées comme le chemin du fichier, l'algorithme, et l'historique des modifications). Les méthodes comme "get\_cursor", "commit", et "rollback" facilitent les interactions avec la base.\\
+
+\textbullet\textbf{auth.py :}
+
+Ce module gère l'authentification et l'inscription des utilisateurs. Il utilise la bibliothèque "werkzeug.security" pour hacher les mots de passe de manière sécurisée. La fonction "register\_user" insère un nouvel utilisateur dans la table "users", tandis que la fonction "authenticate\_user" vérifie les identifiants et met à jour la date de dernière connexion.\\
+
+\textbullet\textbf{hash\_calculator.py : }
+
+Ce fichier contient la classe "HashCalculator", responsable du calcul des empreintes. Elle utilise la bibliothèque "hashlib" pour supporter des algorithmes comme MD5, SHA1, SHA256, et SHA512. La méthode "calculate\_file\_hash" lit les fichiers par morceaux pour optimiser la gestion de la mémoire et retourne l'empreinte hexadécimale, avec une gestion d'erreurs robuste pour les fichiers introuvables ou les algorithmes non supportés.\\
+
+\textbullet\textbf{hash\_verifier.py : }
+
+La classe "HashVerifier" compare deux empreintes (précédente et actuelle) pour détecter les modifications de fichiers. En cas de différence, elle déclenche une alerte sonore (via "winsound") pour signaler une altération, renforçant ainsi la surveillance de l'intégrité des données critiques.\\
+
+\textbullet\textbf{hash\_database.py : }
+
+Ce module, avec la classe "HashDBManager", gère le stockage des empreintes dans la table "hashes". La méthode "save\_hash" insère ou met à jour une empreinte en gérant les conflits via une clause ON CONFLICT. Elle incrémente un compteur de révisions (nmbr\_rep) et enregistre l'utilisateur responsable de la modification, assurant un suivi précis de l'historique.\\
+
+\textbullet\textbf{main.py : }
+
+Ce fichier constitue le cœur de l'interface graphique, utilisant Tkinter pour offrir une expérience utilisateur moderne. La classe "ModernApp" orchestre l'application, avec deux onglets : "AuthFrame" pour l'authentification/inscription et "MainFrame" pour la gestion des hashes (sélection de fichier, choix d'algorithme, calcul, sauvegarde, et vérification). Les boutons stylisés et les messages d'erreur améliorent l'interactivité et l'ergonomie.
+
+\subsection{Intégration Python-PostgreSQL}
+Python communique avec PostgreSQL via le module \textbf{psycopg2}, assurant des requêtes sécurisées et efficaces. La base de données stocke les empreintes et les métadonnées, permettant une vérification rapide de l'intégrité des fichiers critiques. Cette modularité permet d'ajouter facilement de nouveaux algorithmes de hachage ou fonctionnalités, comme des rapports d'intégrité, tout en maintenant une interface utilisateur intuitive et un suivi robuste des modifications.
+
+
+
+
+
+\section{Scénario d’utilisation}
+L’application a été évaluée dans un scénario réaliste où un utilisateur, par exemple un gestionnaire de documents sensibles, souhaite vérifier l’intégrité d’un fichier critique, tel qu’un contrat numérique. Le flux de travail comprend les étapes suivantes :
+\subsection{Inscription}
+\textbullet\textbf{partie interface}
+
+L’utilisateur crée un compte via une interface graphique intuitive, fournissant un nom d’utilisateur et un mot de passe, qui est haché de manière sécurisée avant stockage.Il faut cliquer sur le boutton inscription après sur crèer le compte 
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=1]{Capture d’écran 2025-05-18 181625.PNG}\\
+    \caption{Création de compte. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+\textbullet\textbf{partie code}
+
+Lors de l’inscription, "auth.py" utilise la fonction "register\_user" pour hacher le mot de passe avec PBKDF2 (via werkzeug.security) et insérer les informations (nom d’utilisateur, hash du mot de passe) dans la table "users" via une requête SQL exécutée par "database.py". En cas de conflit (nom d’utilisateur existant), une exception est gérée avec un rollback.
+
+
+\subsection{Connexion}
+\textbullet\textbf{partie interface}
+
+Lors de la connexion, les identifiants sont validés, et la date du dernier login est mise à jour.
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=1]{Capture d’écran 2025-05-18 185648.PNG}\\
+    \caption{Page de connexion. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+\textbullet\textbf{partie code}
+
+Pour la connexion, "authenticate\_user" ("auth.py") récupère le hash du mot de passe, le compare avec l’entrée utilisateur, et met à jour la date du dernier login si valide. "database.py" gère la connexion PostgreSQL via une classe singleton, assurant une seule instance avec des commits/rollbacks pour la fiabilité. "main.py" orchestre l’appel des fonctions d’authentification depuis l’interface.
+
+
+
+\subsection{Calcul du hash}    
+\textbullet\textbf{partie interface}
+
+Dans l’onglet "Gestion Hashes", un bouton "Parcourir" (icône de dossier) ouvre un explorateur de fichiers pour sélectionner un fichier. Le chemin du fichier s’affiche dans un champ de texte adjacent. Une liste déroulante propose les algorithmes disponibles (MD5, SHA1, SHA256, SHA512), avec SHA256 sélectionné par défaut. Un bouton "Calculer" (style bleu) déclenche le calcul, et le hash s’affiche dans un champ en lecture seule formaté en police monospace pour une lisibilité optimale. Des messages contextuels confirment le succès ("Hash calculé !") ou signalent des erreurs ("Fichier introuvable").
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{Capture d’écran 2025-05-18 193536.PNG}\\
+    \caption{Calcul des Hashes-message de succès. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+\textbullet\textbf{partie code}
+
+"hash\_calculator.py" fournit la classe "HashCalculator" avec la méthode statique "calculate\_file\_hash", qui lit le fichier par blocs de 8 Ko pour optimiser la mémoire et calcule le hash à l’aide de "hashlib" pour l’algorithme choisi (MD5, SHA1, SHA256, SHA512). Les erreurs (fichier introuvable, algorithme non supporté) sont gérées par des exceptions avec des messages explicites.
+
+"main.py" appelle cette méthode via la méthode "calculate\_hash" de la classe "MainFrame", stockant le résultat pour l’affichage et les étapes suivantes.
+
+\subsection{Sauvegarde du hash}
+\textbullet\textbf{partie interface}
+
+Un bouton "Enregistrer" (style orange) est activé après le calcul du hash. En cliquant, l’utilisateur déclenche la sauvegarde. Un message contextuel indique le résultat : "Nouveau hash enregistré" pour une première sauvegarde ou "Hash mis à jour (Révision : X)" pour une mise à jour, où X est le nombre de révisions. En cas d’erreur (ex. base de données inaccessible), un message d’erreur s’affiche. L’interface reste réactive, permettant de poursuivre avec d’autres actions sans interruption.
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{Capture d’écran 2025-05-18 195945.PNG}\\
+    \caption{Sauvegarde des hashes-message de succès. "Auteur, 2025" }
+    \label{1}
+\end{figure}
+\textbullet\textbf{partie code}
+
+"hash\_database.py" fournit la classe "HashDBManager" avec la méthode "save\_hash", qui insère le hash dans la table "hashes" via une requête SQL avec une clause ON CONFLICT pour gérer les mises à jour. Si un hash existe pour le même fichier et algorithme, la valeur est mise à jour, le compteur de révisions (nmbr\_rep) est incrémenté, et l’utilisateur est enregistré comme éditeur. "database.py" gère la connexion et les transactions (commit/rollback).
+
+"main.py" appelle la méthode "save\_hash" de "MainFrame", traitant les retours pour informer l'utilisateur.
+
+\subsection{Vérification de l’intégrité des données}
+\textbullet\textbf{partie interface}
+
+Un bouton "Vérifier" (style vert) déclenche la comparaison. Si les hashes sont identiques, un message contextuel affiche "Le fichier est identique au dernier enregistrement". En cas de différence, un message d’erreur s’affiche "Le fichier a été modifié !", accompagné d’une alerte sonore pour attirer l’attention. L’interface permet de relancer la vérification ou de passer à un autre fichier, avec des transitions fluides entre les actions.
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{Capture d’écran 2025-05-18 202918.PNG}\\
+    \caption{Vérification des Hashes-message de succès. "Auteur, 2025"}
+    \label{1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{Capture d’écran 2025-05-20 034658.PNG}\\
+    \caption{Vérification des Hashes-un message d’erreur. "Auteur, 2025"}
+    \label{1}
+\end{figure}
+
+\textbullet\textbf{partie code}\\
+
+"main.py" (méthode "verify\_hash" de "MainFrame") récupère le dernier hash stocké via une requête SQL ("database.py"), recalcule le hash actuel avec "calculate\_file\_hash" ("hash\_calculator.py"), et utilise "verify\_change" ("hash\_verifier.py") pour comparer les hashes. En cas de différence, "verify\_change" déclenche une alerte sonore. Les erreurs (fichier introuvable, absence de hash) sont gérées avec des exceptions spécifiques.
+
+\section{Résultats observés}
+\iffalse
+\subsection{Performances}
+Le calcul des hashes a été optimisé par une lecture par blocs de 8 Ko, réduisant l’utilisation de la mémoire même pour les fichiers volumineux. Les temps de calcul mesurés sont les suivants :\\
+\textbullet\textbf{MD5 :} 0,1 s (1 Mo), 2 s (100 Mo), 20 s (1 Go).\\
+\textbullet\textbf{SHA1 :} 0,12 s (1 Mo), 2,5 s (100 Mo), 25 s (1 Go).\\
+\textbullet\textbf{SHA256 :} 0,15 s (1 Mo), 3 s (100 Mo), 30 s (1 Go).\\
+\textbullet\textbf{SHA512 :} 0,2 s (1 Mo), 4 s (100 Mo), 40 s (1 Go).\\
+\begin{figure}[H]
+    \centering
+	\includegraphics[scale=0.6]{Capture d’écran 2025-05-20 012015.PNG}\\
+    \caption{Comparaison des Performances des Algorithmes}
+    \label{1}
+\end{figure}
+Ce graphe montre que MD5 est le plus rapide, mais SHA256 et SHA512 offrent une sécurité accrue, justifiant leur temps de calcul plus élevé.\\
+
+La sauvegarde dans la base de données est quasi-instantanée (< 0,1 s), grâce à des requêtes SQL optimisées avec gestion des conflits. La vérification, incluant la récupération du hash stocké et la comparaison, prend moins de 0,5 s, même avec une base contenant plusieurs milliers d’entrées.\\
+\fi
+\subsection{Sécurité}
+Le système assure une sécurité renforcée grâce à l’authentification basée sur des mots de passe hachés avec l’algorithme PBKDF2, offrant une protection efficace contre les attaques par force brute. L’intégrité des données est garantie par les contraintes de la base de données, notamment l’unicité du couple chemin/algorithme et l’utilisation de clés étrangères, empêchant ainsi les incohérences et les doublons. Enfin, toute modification des fichiers est détectée par la comparaison des empreintes (hashes), déclenchant immédiatement des alertes sonores et visuelles pour avertir l’utilisateur en temps réel.\\
+
+\subsection{Fiabilité}
+Le système se distingue par sa fiabilité, grâce à une gestion rigoureuse des erreurs. Les exceptions courantes, telles que les fichiers introuvables, les algorithmes invalides ou les identifiants incorrects, sont interceptées et présentées à l’utilisateur sous forme de messages explicites, améliorant ainsi l’expérience globale. La robustesse est renforcée par l’utilisation de transactions en base de données avec des mécanismes de commit et de rollback, assurant la cohérence des données même en cas d’échec. Par ailleurs, les alertes sonores et visuelles permettent de signaler immédiatement toute modification détectée, garantissant une réaction rapide et efficace.\\
+
+\subsection{Limites}
+Malgré ses points forts, le système présente certaines limites. Certains algorithmes utilisés dans l’application, comme MD5 et SHA-1 sont vulnérables aux collisions, les rendant inappropriés pour les données critiques. SHA-256 et SHA-512, plus robustes, assurent une intégrité fiable grâce à leurs sorties de 256 et 512 bits, mais leur complexité réduit les performances, notamment pour SHA-512 sur gros fichiers. SHA-256 offre un équilibre optimal, validant la préférence pour les algorithmes modernes.\\
+
+\subsection{Analyse des résultats}
+Les résultats réalisés confirment l’efficacité de l’application dans le calcul des empreintes et la gestion de l’intégrité des fichiers. Sur le plan des performances, la lecture par blocs combinée à des requêtes SQL optimisées permet un traitement rapide, y compris pour des fichiers volumineux, avec SHA256 représentant un bon compromis entre rapidité et sécurité. Du point de vue de la sécurité, l’authentification renforcée et les contraintes de la base garantissent une bonne protection des données. La fiabilité du système est assurée par une détection précise des modifications, accompagnée d’alertes sonores et visuelles qui renforcent la réactivité. Enfin, la flexibilité est assurée par la prise en charge de plusieurs algorithmes, permettant d’adapter l’usage selon les besoins, avec une recommandation particulière pour SHA256 et SHA512 dans les contextes sensibles.\\
+
+\section{Validation des hypothèses}
+ \textbullet\textbf{H1 : }L’hypothèse H1 est confirmée par les capacités de l’application et les caractéristiques cryptographiques des algorithmes employés. SHA-256 et SHA-512, intégrés via la bibliothèque "hashlib", produisent des empreintes de 256 et 512 bits, offrant une robustesse exceptionnelle contre les attaques par collisions, contrairement à MD5 et SHA-1 qui compromettent la fiabilité dans les contextes critiques. L’application exploite SHA-256 et SHA-512 pour générer des hashes sécurisés, garantissant que toute modification d’un fichier entraîne une empreinte distincte, ce qui préserve l’intégrité des données. Cette robustesse est en accord avec les conclusions de Maetouq et al. (2018), qui soulignent la supériorité de SHA-2, et d’Almotiri (2022), qui recommande SHA-256 comme standard pour les applications sensibles.\\
+ 
+ \textbullet\textbf{H2 : }L’hypothèse H2 est validée par les capacités de l’application à gérer l’intégrité et les versions des fichiers. Les empreintes, calculées pour chaque fichier et algorithme, sont enregistrées dans une base de données PostgreSQL avec des métadonnées structurées (chemin du fichier, algorithme, utilisateur, horodatage, compteur de révisions). Ce système permet une détection fiable des modifications non autorisées en comparant les hashes recalculés avec ceux stockés, avec des alertes visuelles et sonores immédiates en cas de divergence. Le compteur de révisions (nmbr\_rep), incrémenté à chaque mise à jour, associé aux contraintes de la base (unicité, clés étrangères) et aux requêtes paramétrées, garantit un contrôle de version sécurisé, en ligne avec les approches de Ibor et Adesola (2016) et Kaczmarek et Wrobel (2008).
+\section{Conclusion}
+Ce chapitre a évalué l’application desktop développée en Python avec PostgreSQL pour le calcul des empreintes (MD5, SHA1, SHA256, SHA512) et la gestion de l’intégrité des fichiers critiques. L’architecture modulaire, illustrée par des diagrammes UML, garantit une séparation claire des responsabilités. Les hypothèses H1 et H2, validées par les fonctionnalités de l’application et soutenues par la littérature (Maetouq et al., 2018 ; Almotiri, 2022), confirment la robustesse de SHA-256/SHA-512 contre les collisions et l’efficacité du suivi des versions.
+
+En conclusion, l’application répond aux besoins de sécurité et de traçabilité, offrant une base évolutive pour des optimisations futures.

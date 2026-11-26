@@ -1,0 +1,181 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin SmartFinance{% endblock %}
+
+{% block body %}
+{% set totalTransactions = totalIncomes + totalExpenses %}
+{% set activityRate = users > 0 ? (totalTransactions / users)|round(1) : 0 %}
+{% set expenseRatio = incomeVolume > 0 ? ((expenseVolume / incomeVolume) * 100)|round : 0 %}
+{% set balanceState = globalSavings >= 0 ? 'positive' : 'negative' %}
+
+<main class="admin-page">
+    <section class="admin-hero">
+        <div>
+            <p class="eyebrow">Administration</p>
+            <h1>Dashboard Admin</h1>
+            <p class="admin-hero__copy">Vue d ensemble des utilisateurs, transactions, volumes et categories les plus actives.</p>
+        </div>
+        <div class="admin-hero__status">
+            <span><i class="bi bi-shield-check"></i> Acces admin</span>
+            <strong>{{ "now"|date("d/m/Y") }}</strong>
+        </div>
+    </section>
+
+    <section class="admin-kpi-grid">
+        <article class="admin-kpi-card admin-kpi-card--users">
+            <span class="admin-kpi-card__icon"><i class="bi bi-people"></i></span>
+            <small>Utilisateurs</small>
+            <strong>{{ users }}</strong>
+            <em>{{ activityRate }} operation(s) par utilisateur</em>
+        </article>
+        <article class="admin-kpi-card admin-kpi-card--income">
+            <span class="admin-kpi-card__icon"><i class="bi bi-arrow-down-circle"></i></span>
+            <small>Revenus saisis</small>
+            <strong>{{ totalIncomes }}</strong>
+            <em>{{ incomeVolume|number_format(0, '.', ' ') }} enregistre(s)</em>
+        </article>
+        <article class="admin-kpi-card admin-kpi-card--expense">
+            <span class="admin-kpi-card__icon"><i class="bi bi-arrow-up-circle"></i></span>
+            <small>Depenses saisies</small>
+            <strong>{{ totalExpenses }}</strong>
+            <em>{{ averageExpense|number_format(2, '.', ' ') }} en moyenne</em>
+        </article>
+        <article class="admin-kpi-card admin-kpi-card--balance admin-kpi-card--{{ balanceState }}">
+            <span class="admin-kpi-card__icon"><i class="bi bi-bank"></i></span>
+            <small>Solde global</small>
+            <strong>{{ globalSavings|number_format(0, '.', ' ') }}</strong>
+            <em>{{ expenseRatio }}% des revenus consommes</em>
+        </article>
+    </section>
+
+    <section class="admin-layout">
+        <div class="admin-panel admin-panel--wide">
+            <div class="admin-panel__heading">
+                <div>
+                    <p class="eyebrow text-success">Activite plateforme</p>
+                    <h2>Transactions et automatisations</h2>
+                </div>
+                <span>{{ totalTransactions }} operation(s)</span>
+            </div>
+            <div class="admin-signal-grid">
+                <div>
+                    <small>Budgets actifs</small>
+                    <strong>{{ totalBudgets }}</strong>
+                </div>
+                <div>
+                    <small>Recurrences</small>
+                    <strong>{{ totalRecurring }}</strong>
+                </div>
+                <div>
+                    <small>Volume depenses</small>
+                    <strong>{{ expenseVolume|number_format(0, '.', ' ') }}</strong>
+                </div>
+            </div>
+            <div class="admin-flow">
+                <div class="admin-flow__row">
+                    <span>Revenus</span>
+                    <strong>{{ incomeVolume|number_format(0, '.', ' ') }}</strong>
+                </div>
+                <div class="admin-flow__bar admin-flow__bar--income">
+                    <span style="width: 100%"></span>
+                </div>
+                <div class="admin-flow__row">
+                    <span>Depenses</span>
+                    <strong>{{ expenseVolume|number_format(0, '.', ' ') }}</strong>
+                </div>
+                <div class="admin-flow__bar admin-flow__bar--expense">
+                    <span style="width: {{ incomeVolume > 0 ? (expenseRatio > 100 ? 100 : expenseRatio) : 0 }}%"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-panel__heading">
+                <div>
+                    <p class="eyebrow text-success">Categories</p>
+                    <h2>Plus populaires</h2>
+                </div>
+            </div>
+            <div class="admin-category-list">
+                {% for row in popularCategories %}
+                    {% set categoryShare = totalExpenses > 0 ? ((row.total / totalExpenses) * 100)|round : 0 %}
+                    <div class="admin-category-item">
+                        <div>
+                            <strong>{{ row.category }}</strong>
+                            <small>{{ row.total }} operation(s)</small>
+                        </div>
+                        <span>{{ categoryShare }}%</span>
+                        <div class="admin-category-meter"><i style="width: {{ categoryShare }}%"></i></div>
+                    </div>
+                {% else %}
+                    <div class="admin-empty-state">
+                        <i class="bi bi-inboxes"></i>
+                        <p>Aucune donnee pour le moment.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-panel admin-users-panel">
+        <div class="admin-panel__heading">
+            <div>
+                <p class="eyebrow text-success">Utilisateurs</p>
+                <h2>Gestion des comptes</h2>
+            </div>
+            <span>{{ userList|length }} compte(s)</span>
+        </div>
+        <div class="admin-users-list">
+            {% for account in userList %}
+                {% set isSelf = app.user and app.user.id == account.id %}
+                <article class="admin-user-row">
+                    <div class="admin-user-row__identity">
+                        <span class="admin-user-avatar">{{ account.firstname|first|upper }}{{ account.lastname|first|upper }}</span>
+                        <div>
+                            <strong>{{ account.fullName ?: account.email }}</strong>
+                            <small>{{ account.email }}</small>
+                        </div>
+                    </div>
+                    <div class="admin-user-row__meta">
+                        <span>{{ 'ROLE_ADMIN' in account.roles ? 'Admin' : 'Utilisateur' }}</span>
+                        <span>Inscrit le {{ account.createdAt|date('d/m/Y') }}</span>
+                        {% if account.isBanned %}
+                            <span class="admin-user-status admin-user-status--banned">Bloque jusqu au {{ account.bannedUntil|date('d/m/Y H:i') }}</span>
+                        {% else %}
+                            <span class="admin-user-status">Actif</span>
+                        {% endif %}
+                    </div>
+                    <div class="admin-user-row__actions">
+                        <form method="post" action="{{ path('app_admin_user_ban', { id: account.id }) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('ban_user_' ~ account.id) }}">
+                            <input class="form-control form-control-sm" type="datetime-local" name="banned_until" required {{ isSelf ? 'disabled' : '' }}>
+                            <button class="btn btn-sm btn-outline-warning" type="submit" {{ isSelf ? 'disabled' : '' }}>
+                                <i class="bi bi-slash-circle"></i> Ban
+                            </button>
+                        </form>
+                        {% if account.isBanned %}
+                            <form method="post" action="{{ path('app_admin_user_unban', { id: account.id }) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('unban_user_' ~ account.id) }}">
+                                <button class="btn btn-sm btn-outline-success" type="submit">
+                                    <i class="bi bi-unlock"></i>
+                                </button>
+                            </form>
+                        {% endif %}
+                        <form method="post" action="{{ path('app_admin_user_delete', { id: account.id }) }}" onsubmit="return confirm('Supprimer ce compte utilisateur et ses donnees ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ account.id) }}">
+                            <button class="btn btn-sm btn-outline-danger" type="submit" {{ isSelf ? 'disabled' : '' }}>
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            {% else %}
+                <div class="admin-empty-state">
+                    <i class="bi bi-people"></i>
+                    <p>Aucun utilisateur pour le moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,81 @@
+\chapter{Sprints 1 et 2 : Initialisation, authentification et gestion des transactions}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Ce chapitre présente les deux premiers sprints du projet. Le sprint 1 concerne la mise en place du socle technique et de l'authentification. Le sprint 2 porte sur la gestion des transactions et le tableau de bord.
+
+\section{Sprint Backlog}
+\begin{longtable}{p{2cm}p{8cm}p{4cm}}
+\toprule
+\textbf{Sprint} & \textbf{Tâches} & \textbf{Livrables} \\
+\midrule
+Sprint 1 & Création du projet Symfony, configuration Doctrine, entité User, inscription, connexion, sécurité & Application initiale sécurisée \\
+Sprint 2 & Entités Income/Expense, formulaires, historique, filtres, dashboard & Gestion complète des transactions \\
+\bottomrule
+\caption{Backlog des sprints 1 et 2}
+\end{longtable}
+
+\section{Sprint 1 : Initialisation et authentification}
+
+\subsection{Objectifs du Sprint 1}
+Les objectifs sont :
+\begin{itemize}
+    \item initialiser le projet Symfony ;
+    \item configurer la base de données ;
+    \item créer l'entité utilisateur ;
+    \item mettre en place l'inscription et la connexion ;
+    \item sécuriser les routes principales.
+\end{itemize}
+
+\subsection{Conception}
+La conception repose sur l'entité \texttt{User}, le contrôleur \texttt{SecurityController}, le contrôleur \texttt{RegistrationController} et le formulaire \texttt{RegistrationFormType}. Les informations sensibles sont isolées dans les fichiers d'environnement.
+
+\subsection{Réalisation}
+Le sprint a permis de créer la base de l'application. L'utilisateur peut créer un compte, se connecter et accéder aux pages protégées. La connexion Google OAuth a également été prévue afin d'offrir une authentification plus flexible.
+
+\subsection{Tests du Sprint 1}
+Les tests réalisés concernent :
+\begin{itemize}
+    \item l'accès à la page d'inscription ;
+    \item la création d'un utilisateur ;
+    \item la connexion avec identifiants ;
+    \item la protection des pages privées.
+\end{itemize}
+
+\subsection{Bilan du Sprint 1}
+Le sprint 1 a fourni une base technique stable. L'application dispose d'un système d'authentification fonctionnel et d'une structure Symfony claire.
+
+\section{Sprint 2 : Gestion des transactions et dashboard}
+
+\subsection{Objectifs du Sprint 2}
+Les objectifs sont :
+\begin{itemize}
+    \item gérer les revenus ;
+    \item gérer les dépenses ;
+    \item afficher un historique paginé ;
+    \item ajouter des filtres de recherche ;
+    \item créer un tableau de bord financier.
+\end{itemize}
+
+\subsection{Conception}
+La conception repose sur les entités \texttt{Income} et \texttt{Expense}, les formulaires \texttt{IncomeType} et \texttt{ExpenseType}, ainsi que le contrôleur \texttt{FinanceController}. Le tableau de bord agrège les données afin d'afficher les indicateurs financiers.
+
+\subsection{Réalisation}
+L'utilisateur peut ajouter, modifier et supprimer des revenus et dépenses. L'historique permet de consulter les opérations avec pagination et filtres. Le dashboard affiche le total des revenus, le total des dépenses, le solde et les transactions récentes.
+
+\subsection{Tests du Sprint 2}
+Les tests réalisés concernent :
+\begin{itemize}
+    \item l'ajout d'un revenu ;
+    \item l'ajout d'une dépense ;
+    \item la modification et la suppression ;
+    \item le calcul du solde ;
+    \item le filtrage de l'historique.
+\end{itemize}
+
+\subsection{Bilan du Sprint 2}
+Le sprint 2 a permis d'obtenir le coeur fonctionnel de SmartFinance. L'utilisateur peut désormais suivre ses opérations et visualiser sa situation financière.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Les deux premiers sprints ont permis de construire les fondations de l'application : sécurité, gestion utilisateur, transactions et dashboard. Le chapitre suivant présente les fonctionnalités avancées.

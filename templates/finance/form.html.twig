@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+{% set tone = title starts with 'Ajouter un revenu' ? 'income' : (title starts with 'Ajouter une depense' or title starts with 'Importer' ? 'expense' : 'goal') %}
+{% set icon = title starts with 'Ajouter un budget' ? 'bi-pie-chart' : (title starts with 'Ajouter une recurrence' ? 'bi-repeat' : (title starts with 'Importer' ? 'bi-upload' : (tone == 'income' ? 'bi-graph-up-arrow' : (tone == 'expense' ? 'bi-receipt-cutoff' : 'bi-bullseye')))) %}
+{% set actionLabel = title starts with 'Ajouter un budget' ? 'Budget' : (title starts with 'Ajouter une recurrence' ? 'Recurrence' : (title starts with 'Importer' ? 'Import' : (tone == 'income' ? 'Revenu' : (tone == 'expense' ? 'Depense' : 'Objectif')))) %}
+{% set toneLabel = title starts with 'Ajouter un budget' ? 'Budget' : (title starts with 'Ajouter une recurrence' ? 'Auto' : (title starts with 'Importer' ? 'CSV' : (tone == 'income' ? 'Cash in' : (tone == 'expense' ? 'Cash out' : 'Plan')))) %}
+{% set formStats = tone == 'income'
+    ? [
+        ['Flux', 'Revenu confirme'],
+        ['Impact', 'Solde augmente'],
+        ['Suivi', 'Categorie claire']
+    ]
+    : (tone == 'expense'
+        ? [
+            ['Flux', 'Depense controlee'],
+            ['Impact', 'Budget ajuste'],
+            ['Suivi', 'Habitude visible']
+        ]
+        : (title starts with 'Ajouter un budget'
+        ? [
+            ['Limite', 'Categorie pilotee'],
+            ['Alerte', '80% et 100%'],
+            ['Mois', 'Cadre clair']
+        ]
+        : [
+            ['Projet', 'Objectif mesure'],
+            ['Impact', 'Epargne pilotee'],
+            ['Suivi', 'Rythme lisible']
+        ]))
+%}
+{% set copy = tone == 'income'
+    ? 'Valorisez chaque entree d argent pour suivre votre capacite d epargne et vos opportunites.'
+    : (tone == 'expense'
+        ? (title starts with 'Importer' ? 'Importez un fichier bancaire CSV pour alimenter rapidement votre historique financier.' : 'Capturez vos sorties avec precision pour transformer vos habitudes en decisions plus nettes.')
+        : 'Donnez une trajectoire claire a vos projets avec un montant, un avancement et une echeance.')
+%}
+<main class="finance-form-page finance-form-page--{{ tone }}">
+    <div class="container py-5">
+        <div class="finance-form-shell">
+            <section class="finance-form-hero">
+                <div class="finance-form-orbit finance-form-orbit--one"></div>
+                <div class="finance-form-orbit finance-form-orbit--two"></div>
+                <div class="finance-form-hero__top">
+                    <div class="finance-form-icon"><i class="bi {{ icon }}"></i></div>
+                    <span>{{ toneLabel }}</span>
+                </div>
+                <p class="eyebrow mb-2">SmartFinance Studio</p>
+                <h1>{{ title }}</h1>
+                <p class="finance-form-copy">{{ copy }}</p>
+                <div class="finance-form-points">
+                    <span><i class="bi bi-check2-circle"></i> Analyse instantanee</span>
+                    <span><i class="bi bi-shield-check"></i> Donnees securisees</span>
+                    <span><i class="bi bi-lightning-charge"></i> Dashboard mis a jour</span>
+                </div>
+                <div class="form-signal-grid">
+                    {% for stat in formStats %}
+                        <div>
+                            <strong>{{ stat[0] }}</strong>
+                            <small>{{ stat[1] }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="finance-form-card">
+                <div class="form-card-heading">
+                    <span><i class="bi {{ icon }}"></i></span>
+                    <div>
+                        <p class="eyebrow form-card-kicker mb-1">{{ actionLabel }} studio</p>
+                        <h2>{{ title }}</h2>
+                    </div>
+                </div>
+                <div class="finance-form-progress" aria-hidden="true">
+                    <span class="is-active"><i class="bi bi-pencil-square"></i></span>
+                    <span><i class="bi bi-sliders2"></i></span>
+                    <span><i class="bi bi-bar-chart-line"></i></span>
+                </div>
+                {{ form_start(form) }}
+                    {% if form.vars.submitted and not form.vars.valid %}
+                        <div class="form-alert">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <span>Verifiez les champs signales avant d enregistrer.</span>
+                        </div>
+                    {% endif %}
+                    {{ form_errors(form) }}
+                    <div class="form-grid">
+                        {% for field in form %}
+                            {% if field.vars.name != '_token' %}
+                                {{ form_row(field) }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class="finance-form-actions">
+                        <button class="btn btn-success"><i class="bi bi-check2-circle"></i> Enregistrer</button>
+                        <a class="btn btn-outline-secondary" href="{{ path('app_finance_dashboard') }}"><i class="bi bi-arrow-left"></i> Annuler</a>
+                    </div>
+                {{ form_end(form) }}
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,92 @@
+\chapter{Présentation de l'entreprise et cadre du projet}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Ce chapitre présente l'organisme d'accueil, le contexte général du projet SmartFinance, l'étude de l'existant, la problématique, la solution proposée, la méthodologie adoptée ainsi que les principales technologies utilisées.
+
+\section{Présentation de l'entreprise}
+
+\subsection{Présentation de l'entreprise Progress Group}
+Progress Group est une Société de Services et d'Ingénierie Informatique opérant en Tunisie et à l'international. Elle accompagne les entreprises dans la mise en place de solutions informatiques adaptées à leurs besoins, notamment dans les domaines des infrastructures réseaux et systèmes, de la sécurité informatique, du cloud, de la virtualisation et du développement.
+
+L'entreprise propose des services destinés aux structures de différentes tailles, allant des petites et moyennes entreprises aux grandes organisations. Elle intervient également auprès des institutions et des particuliers souhaitant bénéficier de solutions informatiques professionnelles.
+
+\subsection{Domaines d'activité}
+Les principaux domaines d'activité de Progress Group sont :
+\begin{itemize}
+    \item infrastructures réseaux et systèmes ;
+    \item sécurité informatique et protection des données ;
+    \item cloud computing et virtualisation ;
+    \item développement d'applications ;
+    \item maintenance, conseil et accompagnement technique ;
+    \item formation et assistance aux utilisateurs.
+\end{itemize}
+
+\subsection{Départements de l'entreprise Progress Group}
+L'organisation de Progress Group repose sur plusieurs pôles complémentaires :
+\begin{itemize}
+    \item département infrastructure et réseaux ;
+    \item département sécurité informatique ;
+    \item département développement logiciel ;
+    \item département support et maintenance ;
+    \item département commercial et relation client.
+\end{itemize}
+
+\section{Cadre du projet}
+
+\subsection{Contexte général}
+La gestion financière personnelle devient de plus en plus importante. Les utilisateurs souhaitent avoir une vision claire de leurs revenus, dépenses, budgets et objectifs. Cependant, les outils utilisés sont souvent dispersés : feuilles de calcul, applications bancaires, notes personnelles ou relevés manuels.
+
+\subsection{Étude de l'existant}
+Les solutions existantes présentent certaines limites. Les feuilles Excel nécessitent une saisie manuelle et deviennent difficiles à maintenir. Les applications bancaires offrent une vision limitée aux comptes associés. Les applications spécialisées peuvent être complexes ou peu adaptées aux besoins spécifiques de l'utilisateur.
+
+\subsection{Problématique}
+La problématique du projet est la suivante :
+\begin{quote}
+Comment concevoir une application web simple, sécurisée et évolutive permettant à un utilisateur de suivre efficacement ses finances personnelles ?
+\end{quote}
+
+\subsection{Solution proposée}
+La solution proposée est \textbf{SmartFinance}, une application web développée avec Symfony. Elle permet à l'utilisateur de gérer ses opérations financières, de consulter un tableau de bord, de suivre ses budgets, de recevoir des alertes, d'importer des transactions et d'exporter des rapports.
+
+\section{Méthodologies}
+
+\subsection{Méthodologies traditionnelles et agiles}
+Les méthodes traditionnelles, comme le modèle en cascade, reposent sur une planification complète dès le début du projet. Elles conviennent aux projets dont les besoins sont stables. À l'inverse, les méthodes agiles favorisent l'adaptation, les livraisons progressives et l'amélioration continue.
+
+\subsection{Différentes méthodes agiles}
+Parmi les méthodes agiles les plus connues, on trouve Scrum, Kanban, Extreme Programming et Lean Software Development. Ces méthodes partagent une même vision : livrer régulièrement de la valeur et intégrer les retours au fur et à mesure.
+
+\subsection{Étude comparative des méthodes agiles}
+\begin{longtable}{p{3cm}p{5cm}p{5cm}}
+\toprule
+\textbf{Méthode} & \textbf{Avantages} & \textbf{Limites} \\
+\midrule
+Scrum & Organisation par sprints, rôles clairs, suivi régulier & Nécessite une bonne discipline d'équipe \\
+Kanban & Visualisation simple du flux de travail & Moins structuré pour planifier des versions \\
+XP & Qualité du code, tests fréquents & Demande une forte maturité technique \\
+Cascade & Simple à comprendre & Peu flexible face aux changements \\
+\bottomrule
+\caption{Comparaison des méthodologies}
+\end{longtable}
+
+\subsection{Méthodologie retenue : Agile Scrum}
+La méthodologie Scrum a été retenue car elle permet de découper le projet en sprints courts, avec des objectifs précis et des livrables progressifs. Cette organisation convient bien au développement de SmartFinance, car les fonctionnalités peuvent être réalisées et validées étape par étape.
+
+\section{Technologies utilisées}
+Les principales technologies utilisées sont :
+\begin{itemize}
+    \item Symfony 6.4 pour le développement web ;
+    \item PHP 8.1 pour la logique serveur ;
+    \item Doctrine ORM pour l'accès aux données ;
+    \item MySQL/MariaDB pour le stockage ;
+    \item Twig pour les interfaces ;
+    \item Composer pour la gestion des dépendances ;
+    \item Dompdf pour l'export PDF ;
+    \item KnpPaginatorBundle pour la pagination ;
+    \item PHPUnit pour les tests.
+\end{itemize}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Ce chapitre a présenté Progress Group, le cadre du projet SmartFinance, la problématique ainsi que la démarche Scrum adoptée. Le chapitre suivant sera consacré à l'analyse et à la spécification des besoins.

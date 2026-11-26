@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace technicien | SmartFinance{% endblock %}
+
+{% block body %}
+<main class="module-page">
+    <section class="module-hero">
+        <div class="container module-hero__inner">
+            <div>
+                <p class="eyebrow mb-2">Espace technicien</p>
+                <h1>Les interventions a traiter restent visibles et priorisees</h1>
+                <p>Un accueil dedie aux equipes techniques pour acceder vite aux maintenances, rapports et historiques.</p>
+                <a class="btn btn-light mt-3" href="{{ path('app_maintenance') }}"><i class="bi bi-tools"></i> Voir les interventions</a>
+            </div>
+            <img src="{{ asset('img/tech.jpg') }}" alt="Technicien en intervention" loading="lazy">
+        </div>
+    </section>
+
+    <section class="container app-section">
+        <div class="module-grid">
+            {% for item in [
+                ['bi-list-task', 'File de travail', 'Les operations urgentes apparaissent en premier'],
+                ['bi-journal-text', 'Rapports', 'Chaque intervention peut garder ses notes et pieces utiles'],
+                ['bi-clock-history', 'Historique', 'Retrouvez rapidement les maintenances terminees']
+            ] %}
+                <article class="module-card">
+                    <i class="bi {{ item[0] }}"></i>
+                    <h2>{{ item[1] }}</h2>
+                    <p>{{ item[2] }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil | SmartFinance{% endblock %}
+
+{% block body %}
+<main class="profile-page">
+    <section class="container app-section">
+        <div class="profile-shell">
+            <aside class="profile-card">
+                <div class="profile-card__image">
+                    <img src="{{ asset(profileImagePath) }}" alt="Photo de profil" loading="lazy">
+                </div>
+                <span class="profile-kicker">Espace personnel</span>
+                <h1>{{ app.user.fullName ?: 'Votre profil' }}</h1>
+                <p>Gerez vos informations, votre activite et votre image pour une experience plus claire et personnalisee.</p>
+                <div class="profile-actions">
+                    <a class="btn btn-primary-soft" href="{{ path('app_finance_dashboard') }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a>
+                    <a class="btn btn-ghost" href="{{ path('app_services') }}"><i class="bi bi-grid"></i> Services</a>
+                </div>
+            </aside>
+            <section class="profile-editor">
+                <div class="profile-editor__heading">
+                    <div>
+                        <span class="profile-kicker">Configuration</span>
+                        <h2>Modifier mon profil</h2>
+                    </div>
+                    <i class="bi bi-person-gear"></i>
+                </div>
+
+                {{ form_start(profileForm, {'attr': {'class': 'profile-form'}}) }}
+                    <div class="profile-form__grid">
+                        <div>
+                            {{ form_label(profileForm.firstname) }}
+                            {{ form_widget(profileForm.firstname, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(profileForm.firstname) }}
+                        </div>
+                        <div>
+                            {{ form_label(profileForm.lastname) }}
+                            {{ form_widget(profileForm.lastname, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(profileForm.lastname) }}
+                        </div>
+                        <div>
+                            {{ form_label(profileForm.email) }}
+                            {{ form_widget(profileForm.email, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(profileForm.email) }}
+                        </div>
+                        <div>
+                            {{ form_label(profileForm.profession) }}
+                            {{ form_widget(profileForm.profession, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(profileForm.profession) }}
+                        </div>
+                        <div>
+                            {{ form_label(profileForm.birthdate) }}
+                            {{ form_widget(profileForm.birthdate, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(profileForm.birthdate) }}
+                        </div>
+                        <div class="profile-form__file">
+                            {{ form_label(profileForm.profileImage) }}
+                            {{ form_widget(profileForm.profileImage, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_help(profileForm.profileImage) }}
+                            {{ form_errors(profileForm.profileImage) }}
+                        </div>
+                    </div>
+                    <button class="btn btn-primary-soft profile-submit" type="submit">
+                        <i class="bi bi-check2-circle"></i> Enregistrer
+                    </button>
+                {{ form_end(profileForm) }}
+
+                <div class="profile-signals">
+                    {% for item in [
+                        ['bi-person-vcard', 'Identite', 'Informations a jour pour personnaliser vos tableaux'],
+                        ['bi-image', 'Image', 'Une photo professionnelle pour rendre le compte plus humain'],
+                        ['bi-shield-lock', 'Compte', 'Vos donnees restent rattachees a votre espace securise']
+                    ] %}
+                        <article>
+                            <i class="bi {{ item[0] }}"></i>
+                            <div>
+                                <h3>{{ item[1] }}</h3>
+                                <p>{{ item[2] }}</p>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+{% endblock %}

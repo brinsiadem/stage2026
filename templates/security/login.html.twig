@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<main class="auth-page">
+    <div class="container auth-shell">
+        <section class="auth-showcase" aria-label="SmartFinance">
+            <div>
+                <span class="auth-badge"><i class="bi bi-shield-check"></i> Espace protege</span>
+                <h1>Retrouvez vos finances en un clin d'oeil.</h1>
+                <p>Connectez-vous pour suivre votre budget, vos depenses, vos revenus et vos objectifs depuis un tableau de bord clair.</p>
+            </div>
+            <div class="auth-highlights">
+                <span><i class="bi bi-graph-up-arrow"></i> Suivi des revenus</span>
+                <span><i class="bi bi-wallet2"></i> Budget organise</span>
+                <span><i class="bi bi-bullseye"></i> Objectifs visibles</span>
+            </div>
+        </section>
+
+        <section class="auth-card" aria-labelledby="login-title">
+            <div class="card-body p-4 p-lg-5">
+                <div class="auth-card__head">
+                    <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+                    <div>
+                        <p class="eyebrow text-success mb-1">Acces securise</p>
+                        <h2 id="login-title" class="h3 mb-0">Connexion</h2>
+                    </div>
+                </div>
+                <p class="text-secondary mb-4">Entrez dans votre espace personnel SmartFinance.</p>
+
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="auth-alert auth-alert--{{ label }}">
+                            <i class="bi bi-info-circle"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                <a class="btn auth-google w-100" href="{{ path('app_google_connect') }}">
+                    <i class="bi bi-google"></i>
+                    Continuer avec Google
+                </a>
+
+                <div class="auth-divider"><span>ou avec votre email</span></div>
+
+                {% if error %}
+                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                {% endif %}
+
+                <form method="post" class="auth-form">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    <div class="auth-field">
+                        <label for="username" class="form-label">Email</label>
+                        <div class="auth-input">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" placeholder="nom@exemple.com" required autofocus>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <div class="auth-input">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" placeholder="Votre mot de passe" required>
+                        </div>
+                    </div>
+                    <div class="auth-form__meta">
+                        <label class="auth-remember">
+                            <input type="checkbox" name="_remember_me">
+                            <span>Se souvenir de moi</span>
+                        </label>
+                        <a href="{{ path('app_contact') }}">Besoin d'aide ?</a>
+                    </div>
+                    <button class="btn btn-success w-100 auth-submit" type="submit">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Se connecter
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Nouveau sur SmartFinance ?
+                    <a href="{{ path('app_register') }}">Creer un compte</a>
+                </p>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block flashes %}{% endblock %}
+{% block footer %}{% endblock %}

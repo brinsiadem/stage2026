@@ -1,0 +1,91 @@
+\chapter{Sprints 3 et 4 : Budgets, objectifs, import/export et automatisation}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Ce chapitre présente les sprints 3 et 4. Le sprint 3 concerne la gestion des budgets, objectifs et notifications. Le sprint 4 ajoute les fonctionnalités d'import/export, de transactions récurrentes et de statistiques.
+
+\section{Product Backlog des Sprints 3 et 4}
+\begin{longtable}{p{2cm}p{8cm}p{4cm}}
+\toprule
+\textbf{Sprint} & \textbf{Tâches} & \textbf{Livrables} \\
+\midrule
+Sprint 3 & Budgets, alertes, objectifs, notifications & Suivi budgétaire et objectifs \\
+Sprint 4 & Import CSV, export CSV/PDF, transactions récurrentes, statistiques & Automatisation et reporting \\
+\bottomrule
+\caption{Backlog des sprints 3 et 4}
+\end{longtable}
+
+\section{Sprint 3 : Budgets, objectifs et notifications}
+
+\subsection{Objectifs du Sprint 3}
+Les objectifs sont :
+\begin{itemize}
+    \item créer et gérer des budgets mensuels ;
+    \item calculer le taux de consommation ;
+    \item déclencher des alertes à 80\% et 100\% ;
+    \item gérer les objectifs financiers ;
+    \item afficher les notifications.
+\end{itemize}
+
+\subsection{Conception}
+La conception utilise les entités \texttt{Budget}, \texttt{Goal} et \texttt{Notification}. Les services \texttt{BudgetAlertService} et \texttt{BudgetRecommendationService} permettent de séparer la logique métier du contrôleur.
+
+\subsection{Réalisation}
+L'utilisateur peut créer un budget mensuel et suivre sa consommation. Lorsque le seuil de 80\% est atteint, une alerte préventive peut être affichée. Lorsque le budget est dépassé, une alerte critique informe l'utilisateur. Les objectifs financiers permettent de suivre une progression vers un montant cible.
+
+\subsection{Tests du Sprint 3}
+Les tests portent sur :
+\begin{itemize}
+    \item la création d'un budget ;
+    \item le calcul du pourcentage consommé ;
+    \item le déclenchement des alertes ;
+    \item la création et le suivi d'un objectif financier.
+\end{itemize}
+
+\subsection{Bilan du Sprint 3}
+Le sprint 3 a enrichi l'application avec des fonctionnalités de suivi et de prévention. L'utilisateur peut mieux contrôler ses dépenses et suivre ses objectifs.
+
+\section{Sprint 4 : Import/export, récurrence et statistiques}
+
+\subsection{Objectifs du Sprint 4}
+Les objectifs sont :
+\begin{itemize}
+    \item importer des transactions depuis un fichier CSV ;
+    \item exporter les données au format CSV ;
+    \item générer un rapport PDF ;
+    \item gérer les transactions récurrentes ;
+    \item afficher des statistiques annuelles ;
+    \item préparer les intégrations externes.
+\end{itemize}
+
+\subsection{Conception}
+La conception s'appuie sur plusieurs services :
+\begin{itemize}
+    \item \texttt{CsvImportService} pour l'import CSV ;
+    \item \texttt{PdfReportService} pour la génération PDF ;
+    \item \texttt{RecurringTransactionService} pour les opérations périodiques ;
+    \item \texttt{CurrencyConverterService} pour la conversion de devises ;
+    \item \texttt{TwilioSmsService} pour les notifications SMS éventuelles ;
+    \item \texttt{GoogleCalendarService} pour l'intégration calendrier.
+\end{itemize}
+
+\subsection{Réalisation}
+L'import CSV facilite l'ajout rapide de plusieurs transactions. L'export CSV permet de récupérer les données dans un format exploitable par un tableur. L'export PDF permet de générer un rapport financier lisible. Les transactions récurrentes automatisent les opérations périodiques comme le salaire, le loyer ou les abonnements.
+
+\subsection{Tests du Sprint 4}
+Les tests réalisés concernent :
+\begin{itemize}
+    \item l'import d'un fichier CSV valide ;
+    \item la gestion d'un fichier CSV incorrect ;
+    \item la génération d'un export CSV ;
+    \item la génération d'un rapport PDF ;
+    \item la création d'une transaction récurrente ;
+    \item l'affichage des statistiques annuelles.
+\end{itemize}
+
+\subsection{Bilan du Sprint 4}
+Le sprint 4 a finalisé les fonctionnalités avancées de SmartFinance. L'application devient plus complète grâce aux exports, aux statistiques et à l'automatisation.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Les sprints 3 et 4 ont permis de compléter SmartFinance avec le suivi budgétaire, les objectifs, les notifications, les rapports et les transactions récurrentes. Ces fonctionnalités rendent l'application plus utile et plus proche d'un outil réel de gestion financière personnelle.

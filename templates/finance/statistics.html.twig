@@ -1,0 +1,187 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Statistiques finance{% endblock %}
+
+{% block body %}
+<main class="container py-5">
+    {% set displayCurrency = app.user.preferredCurrency %}
+    {% set savingRate = yearIncome > 0 ? ((yearSavings / yearIncome) * 100)|round : 0 %}
+    {% set topCategory = categoryTotals|first %}
+
+    <div class="section-line mb-4">
+        <div>
+            <p class="eyebrow text-success mb-1">Analyse annuelle</p>
+            <h1 class="h3 mb-0">Statistiques {{ yearLabel }}</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-success" href="{{ path('app_finance_history') }}"><i class="bi bi-table"></i> Historique</a>
+            <a class="btn btn-sm btn-ghost" href="{{ path('app_finance_dashboard') }}">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card metric-card metric-pro metric-pro--income">
+                <div class="card-body">
+                    <div class="metric-icon"><i class="bi bi-arrow-down-circle"></i></div>
+                    <div class="text-secondary small">Revenus annuels</div>
+                    <div class="h3 mb-1">{{ yearIncome|number_format(2, '.', ' ') }} {{ displayCurrency }}</div>
+                    <div class="small text-muted">Total consolide</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card metric-card metric-pro metric-pro--expense">
+                <div class="card-body">
+                    <div class="metric-icon"><i class="bi bi-arrow-up-circle"></i></div>
+                    <div class="text-secondary small">Depenses annuelles</div>
+                    <div class="h3 mb-1">{{ yearExpense|number_format(2, '.', ' ') }} {{ displayCurrency }}</div>
+                    <div class="small text-muted">Sorties cumulees</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card metric-card metric-pro metric-pro--saving">
+                <div class="card-body">
+                    <div class="metric-icon"><i class="bi bi-piggy-bank"></i></div>
+                    <div class="text-secondary small">Epargne annuelle</div>
+                    <div class="h3 mb-1">{{ yearSavings|number_format(2, '.', ' ') }} {{ displayCurrency }}</div>
+                    <div class="small text-muted">{{ savingRate }}% des revenus</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card metric-card metric-pro metric-pro--balance">
+                <div class="card-body">
+                    <div class="metric-icon"><i class="bi bi-calendar-check"></i></div>
+                    <div class="text-secondary small">Meilleur mois</div>
+                    <div class="h3 mb-1">{{ bestMonth }}</div>
+                    <div class="small text-muted">Solde cumule le plus fort</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card metric-card h-100">
+                <div class="card-body">
+                    <div class="section-line mb-3">
+                        <div>
+                            <div class="card-kicker">Tendance</div>
+                            <h2 class="h5">Revenus, depenses et solde</h2>
+                        </div>
+                        <span class="panel-chip">{{ yearLabel }}</span>
+                    </div>
+                    <div class="mini-sparkline" style="height: 260px">
+                        {% for value in yearTrend.incomeValues %}
+                            {% set max = yearTrend.max > 0 ? yearTrend.max : 1 %}
+                            <span title="{{ yearTrend.fullLabels[loop.index0] }} revenus" style="height: {{ ((value / max) * 100)|round }}%"></span>
+                        {% endfor %}
+                    </div>
+                    <div class="row g-2 mt-3">
+                        {% for label in yearTrend.fullLabels %}
+                            <div class="col-3 col-md-2 small text-secondary">{{ label }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card metric-card h-100">
+                <div class="card-body">
+                    <div class="card-heading-pro">
+                        <div>
+                            <div class="card-kicker">Categorie principale</div>
+                            <h2>{{ topCategory ? topCategory.category : 'Aucune' }}</h2>
+                        </div>
+                        <span class="panel-icon"><i class="bi bi-pie-chart"></i></span>
+                    </div>
+                    {% if topCategory %}
+                        <div class="category-overview">
+                            <div class="category-donut" style="--value: {{ yearExpense > 0 ? ((topCategory.total / yearExpense) * 100)|round : 0 }}%">
+                                <span>{{ yearExpense > 0 ? ((topCategory.total / yearExpense) * 100)|round : 0 }}%</span>
+                            </div>
+                            <div>
+                                <small>Poids annuel</small>
+                                <strong>{{ topCategory.total|number_format(2, '.', ' ') }} {{ displayCurrency }}</strong>
+                                <span>{{ topCategory.category }}</span>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="text-secondary mb-0">Ajoutez des depenses pour afficher la repartition annuelle.</p>
+                    {% endif %}
+                    {% for row in categoryTotals %}
+                        {% set percent = yearExpense > 0 ? ((row.total / yearExpense) * 100)|round : 0 %}
+                        <div class="category-stat">
+                            <div class="d-flex justify-content-between small">
+                                <span>{{ row.category }}</span>
+                                <strong>{{ percent }}%</strong>
+                            </div>
+                            <div class="progress slim-progress" role="progressbar">
+                                <div class="progress-bar bg-success" style="width: {{ percent }}%"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="card metric-card h-100">
+                <div class="card-body">
+                    <div class="section-line mb-3">
+                        <h2 class="h5 mb-0">Budgets du mois</h2>
+                        <span class="panel-chip">{{ monthExpense|number_format(0, '.', ' ') }} {{ displayCurrency }} depenses</span>
+                    </div>
+                    {% for budget in budgetHealth %}
+                        {% set percent = (budget.ratio * 100)|round %}
+                        <div class="budget-health-item budget-health-item--{{ budget.status }}">
+                            <div>
+                                <strong>{{ budget.category }}</strong>
+                                <small>{{ budget.spent|number_format(2, '.', ' ') }} / {{ budget.limit|number_format(2, '.', ' ') }} {{ app.user.preferredCurrency }}</small>
+                            </div>
+                            <span>{{ percent > 100 ? 100 : percent }}%</span>
+                            <div class="progress slim-progress">
+                                <div class="progress-bar" style="width: {{ percent > 100 ? 100 : percent }}%"></div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="text-secondary mb-0">Aucun budget defini pour le mois courant.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card metric-card h-100">
+                <div class="card-body">
+                    <div class="section-line mb-3">
+                        <h2 class="h5 mb-0">Objectifs</h2>
+                        <a class="btn btn-sm btn-outline-success" href="{{ path('app_goal_new') }}"><i class="bi bi-plus"></i></a>
+                    </div>
+                    {% for goal in goals|slice(0, 5) %}
+                        <div class="goal-card mb-2">
+                            <div class="goal-card__top">
+                                <div>
+                                    <strong>{{ goal.name }}</strong>
+                                    <small>{{ goal.currentAmount|number_format(2, '.', ' ') }} / {{ goal.targetAmount|number_format(2, '.', ' ') }} {{ displayCurrency }}</small>
+                                </div>
+                                <span class="goal-progress-badge">{{ goal.progress }}%</span>
+                            </div>
+                            <div class="progress slim-progress">
+                                <div class="progress-bar bg-success" style="width: {{ goal.progress }}%"></div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="text-secondary mb-0">Aucun objectif cree.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

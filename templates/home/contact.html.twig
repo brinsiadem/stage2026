@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact | SmartFinance{% endblock %}
+
+{% block body %}
+<main>
+    <section class="page-hero page-hero--contact">
+        <div class="container">
+            <p class="eyebrow mb-2">Contact</p>
+            <h1>Parlons de votre prochaine amelioration</h1>
+            <p>Une question, une idee de module ou un besoin de support? Envoyez un message a l'equipe.</p>
+        </div>
+    </section>
+
+    <section class="container app-section">
+        <div class="contact-layout">
+            <form class="contact-card">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="name">Nom</label>
+                        <input class="form-control" id="name" type="text" placeholder="Votre nom">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control" id="email" type="email" placeholder="vous@email.com">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="subject">Sujet</label>
+                        <input class="form-control" id="subject" type="text" placeholder="Comment pouvons-nous aider?">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Votre message"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary-soft" type="submit"><i class="bi bi-send"></i> Envoyer</button>
+                    </div>
+                </div>
+            </form>
+            <aside class="contact-card contact-card--dark">
+                <h2>Coordonnees</h2>
+                <span><i class="bi bi-geo-alt"></i> Ariana, Tunisie</span>
+                <span><i class="bi bi-telephone"></i> +216 96840956</span>
+                <span><i class="bi bi-envelope"></i> SmartFinance@gmail.com</span>
+                <iframe title="Carte Ariana" src="https://www.google.com/maps?q=Ariana,Tunisia&output=embed" loading="lazy"></iframe>
+            </aside>
+        </div>
+    </section>
+</main>
+{% endblock %}

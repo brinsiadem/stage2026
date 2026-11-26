@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\onehalfspacing
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\includegraphics[width=3cm]{FSTLOGO.png}\hfill
+\includegraphics[width=4cm]{logoentr.png}\\[1cm]
+{\large République Tunisienne\\Ministère de l'Enseignement Supérieur et de la Recherche Scientifique}\\[0.8cm]
+{\Large \textbf{Rapport de stage}}\\[0.2cm]
+{\large en vue de l'obtention du diplôme de}\\[0.2cm]
+{\large \textbf{[Votre diplôme / filière]}}\\[1.4cm]
+{\Huge \textbf{SmartFinance}}\\[0.4cm]
+{\Large \textbf{Conception et développement d'une application web de gestion financière personnelle}}\\[1.5cm]
+\begin{flushleft}
+\textbf{Présenté par :} Mohamed Adem Brinsi\\[0.25cm]
+\textbf{Entreprise d'accueil :} Progress Group\\[0.25cm]
+\textbf{Encadrant professionnel :} Mr. Zied Namani Zitouni\\[0.25cm]
+\textbf{Encadrant pédagogique :} [Nom de l'encadrant pédagogique]\\[0.25cm]
+\textbf{Année universitaire :} 2025--2026
+\end{flushleft}
+\vfill
+{\large Août 2026}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+Je tiens à exprimer ma profonde gratitude à toutes les personnes qui m'ont accompagné durant la réalisation de ce stage. Je remercie mon encadrant pédagogique pour son suivi, ses remarques et ses orientations. Je remercie également Mr. Zied Namani Zitouni, mon encadrant professionnel au sein de Progress Group, pour sa disponibilité, ses conseils et la confiance accordée tout au long du projet.
+
+Je remercie aussi l'ensemble de l'équipe de Progress Group pour son accueil et pour l'environnement professionnel qui m'a permis d'améliorer mes compétences techniques et méthodologiques.
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+Ce rapport présente la conception et le développement de \textbf{SmartFinance}, une application web de gestion financière personnelle réalisée dans le cadre d'un stage au sein de Progress Group. L'application permet de gérer les revenus, les dépenses, les budgets mensuels, les objectifs financiers, les transactions récurrentes, les notifications, l'import CSV ainsi que l'export des données en CSV et PDF.
+
+Le projet a été conduit selon une démarche Agile Scrum, organisée autour de plusieurs sprints. La solution a été développée avec Symfony 6.4, PHP, Doctrine ORM, Twig, MySQL/MariaDB et plusieurs services complémentaires tels que la génération PDF, la conversion de devises et la notification.
+
+\textbf{Mots-clés :} Symfony, PHP, SmartFinance, Scrum, Doctrine, MySQL, gestion financière, application web.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\include{chapters/introduction}
+\include{chapters/chapitre1}
+\include{chapters/chapitre2}
+\include{chapters/chapitre3}
+\include{chapters/chapitre4}
+\include{chapters/conclusion}
+
+\begin{thebibliography}{9}
+\bibitem{symfony} Documentation Symfony, \url{https://symfony.com/doc/current/index.html}
+\bibitem{doctrine} Documentation Doctrine ORM, \url{https://www.doctrine-project.org/projects/orm.html}
+\bibitem{twig} Documentation Twig, \url{https://twig.symfony.com/doc/}
+\bibitem{scrum} Scrum Guide, \url{https://scrumguides.org/}
+\bibitem{php} Documentation PHP, \url{https://www.php.net/docs.php}
+\end{thebibliography}
+
+\appendix
+\chapter{Annexes}
+\section{Commandes principales}
+\begin{verbatim}
+composer install
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate
+symfony server:start
+php bin/phpunit
+\end{verbatim}
+
+\section{Format CSV utilisé}
+\begin{verbatim}
+type,date,category,description,amount,currency
+expense,2026-08-05,Transport,Taxi,35.00,MAD
+income,2026-08-05,Salaire,Salaire mensuel,4500.00,MAD
+\end{verbatim}
+
+\end{document}

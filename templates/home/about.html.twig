@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}A propos | SmartFinance{% endblock %}
+
+{% block body %}
+<main>
+    <section class="page-hero page-hero--about">
+        <div class="container">
+            <p class="eyebrow mb-2">A propos</p>
+            <h1>Une app pensee pour piloter vos decisions avec clarte</h1>
+            <p>SmartFinance rassemble budget personnel, suivi des depenses et objectifs dans une interface unifiee, rapide et lisible.</p>
+        </div>
+    </section>
+
+    <section class="container app-section">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <img class="story-image" src="{{ asset('img/tech.jpg') }}" alt="Tableau de bord financier numerique" loading="lazy">
+            </div>
+            <div class="col-lg-6">
+                <p class="eyebrow text-success">Notre mission</p>
+                <h2 class="section-title">Transformer des donnees dispersees en actions simples</h2>
+                <p class="text-secondary">La plateforme aide les utilisateurs a suivre leurs flux financiers, mesurer leur marge d epargne, organiser leurs objectifs et garder une vision fiable de leur situation.</p>
+                <div class="value-list">
+                    <span><i class="bi bi-check2-circle"></i> Interfaces rapides a scanner</span>
+                    <span><i class="bi bi-check2-circle"></i> Indicateurs utiles pour decider</span>
+                    <span><i class="bi bi-check2-circle"></i> Objectifs clairs et faciles a suivre</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SmartFinance{% endblock %}
+
+{% block body %}
+<main>
+    <section class="home-hero">
+        <div class="container hero-content">
+            <div class="col-xl-8 col-lg-9">
+                <p class="eyebrow mb-3">Plateforme finance et decision</p>
+                <h1 class="hero-title">SmartFinance</h1>
+                <p class="hero-copy">
+                    Un tableau de bord moderne pour suivre vos revenus, controler vos depenses, comprendre votre solde et garder vos objectifs sous controle.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a class="btn btn-light btn-lg" href="{{ path('app_register') }}"><i class="bi bi-rocket-takeoff"></i> Commencer</a>
+                    <a class="btn btn-outline-light btn-lg" href="{{ path('app_services') }}">Explorer les fonctionnalites</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <span>845</span>
+                        <small>Solde suivi</small>
+                    </div>
+                    <div>
+                        <span>40%</span>
+                        <small>Epargne</small>
+                    </div>
+                    <div>
+                        <span>366</span>
+                        <small>Mensualite</small>
+                    </div>
+                    <div>
+                        <span>5</span>
+                        <small>Modules finance</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container app-section">
+        <div class="section-heading">
+            <p class="eyebrow text-success">Experience complete</p>
+            <h2>Une app plus simple, plus rapide et mieux organisee</h2>
+            <p class="text-secondary">Chaque espace garde les actions importantes au premier plan: saisir, analyser, simuler, planifier et suivre.</p>
+        </div>
+        <div class="row g-4">
+            {% for icon, item in {
+                'bi-wallet2': ['Budget', 'Revenus, depenses, historique et categories.'],
+                'bi-speedometer2': ['Analyse budget', 'Lecture simple du solde, des charges et de l epargne.'],
+                'bi-calendar-check': ['Routine mensuelle', 'Suivi du mois courant et historique recent.'],
+                'bi-bullseye': ['Objectifs', 'Suivi de progression, echeances et effort restant.']
+            } %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon"><i class="bi {{ icon }}"></i></div>
+                            <h2 class="h5">{{ item[0] }}</h2>
+                            <p class="text-secondary mb-0">{{ item[1] }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="app-section app-section--tinted">
+        <div class="container">
+            <div class="split-feature">
+                <div>
+                    <p class="eyebrow text-success">Vue decisionnelle</p>
+                    <h2>Votre situation financiere se lit au meme endroit</h2>
+                    <p>Le dashboard transforme vos donnees en indicateurs lisibles: revenus, depenses, solde, categories, progression des objectifs et alertes utiles.</p>
+                    <a class="btn btn-primary-soft" href="{{ path(app.user ? 'app_finance_dashboard' : 'app_login') }}"><i class="bi bi-grid-1x2"></i> Ouvrir le dashboard</a>
+                </div>
+                <div class="insight-panel">
+                    <div class="insight-row">
+                        <span>Sante du budget</span>
+                        <strong>84%</strong>
+                    </div>
+                    <div class="insight-meter"><span style="width: 84%"></span></div>
+                    <div class="insight-row">
+                        <span>Epargne mensuelle</span>
+                        <strong>40%</strong>
+                    </div>
+                    <div class="insight-meter insight-meter--gold"><span style="width: 40%"></span></div>
+                    <div class="insight-grid">
+                        <div><i class="bi bi-receipt"></i><strong>Budget</strong></div>
+                        <div><i class="bi bi-bank"></i><strong>Pret</strong></div>
+                        <div><i class="bi bi-calendar2-check"></i><strong>Planning</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
